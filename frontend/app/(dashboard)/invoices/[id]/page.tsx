@@ -441,6 +441,15 @@ export default function InvoicePage() {
                         <Separator className="print:my-1.5 print:border-t print:border-gray-200" />
                       </>
                     )}
+                    {invoice.equityAmountInCents > 0 && (
+                      <>
+                        <div className="flex justify-between gap-2 print:hidden">
+                          <div>Swapped for equity ({invoice.equityPercentage}%)</div>
+                          <span>{formatMoneyFromCents(invoice.equityAmountInCents)}</span>
+                        </div>
+                        <Separator className="print:hidden" />
+                      </>
+                    )}
                     <div className="flex justify-between gap-2 print:my-1 print:mt-1.5 print:flex print:items-center print:justify-between print:border-t-2 print:border-gray-300 print:pt-1.5 print:text-sm print:font-bold">
                       <strong>Total</strong>
                       <span>{formatMoneyFromCents(invoice.cashAmountInCents)}</span>

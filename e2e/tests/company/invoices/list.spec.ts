@@ -400,7 +400,6 @@ test.describe("Invoices admin flow", () => {
       mimeType: "application/pdf",
       buffer: Buffer.from("document content for admin review"),
     });
-    await page.waitForTimeout(300);
     await expect(page.getByText("admin-review-document.pdf")).toBeVisible();
 
     await page.getByRole("button", { name: "Send invoice" }).click();
